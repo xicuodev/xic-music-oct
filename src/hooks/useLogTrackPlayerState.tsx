@@ -1,0 +1,17 @@
+import { Event, useTrackPlayerEvents } from "react-native-track-player"
+
+const events = [Event.PlaybackState, Event.PlaybackError, Event.PlaybackActiveTrackChanged]
+
+export const useLogTrackPlayerState = () => {
+    useTrackPlayerEvents(events, async (event) => {
+        if (event.type === Event.PlaybackError) {
+            console.warn('An TrackPlayer playback error occured: ', event)
+        }
+        if (event.type === Event.PlaybackState) {
+            console.log('TrackPlayer playback state changed to: ', event.state)
+        }
+        if (event.type === Event.PlaybackActiveTrackChanged) {
+            console.log('TrackPlayer playback active track changed to: ', event.index)
+        }
+    })
+}
